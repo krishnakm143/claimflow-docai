@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-040",
+  "scenario": "clean",
+  "claim_type": "property",
+  "route": "auto_approve",
+  "expected_payout": 9192.78,
+  "documented_amount": 11692.78,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-42748",
+        "claimant_name": "Sofia K. Ashworth",
+        "date_of_loss": "2026-01-25",
+        "claim_type": "property",
+        "claimed_amount": 11692.78
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-42748",
+        "insured_name": "Sofia K. Ashworth",
+        "coverage_type": "property",
+        "effective_date": "2025-11-26",
+        "expiry_date": "2026-11-25",
+        "deductible": 2500.0,
+        "coverage_limit": 100000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-41623",
+        "invoice_date": "2026-01-30",
+        "subtotal": 11030.92,
+        "tax": 661.86,
+        "total": 11692.78
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+NORTHGATE MOTOR WORKS
+REPAIR ESTIMATE / INVOICE
+Fax header: 0417 0932
+Invoice No: INV-65571
+Invoice Date : April 15, 2026
+Bill To: Ethan Oyelaran
+Vehicle:  2017 Ford Escape
+
+ITEM / SERVICE
+Quarter panel repair .................. 832.59
+Body labor 6.5 hrs @ $95/hr ........... 1,029.03
+Front bumper reinforcement ............ 733.19
+Frame straightening ................... 428.27
+Diagnostic scan ....................... 665.18
+------------------------------------------------
+Subtotal  $3,688.26
+Tax  $221.30
+Grand Total  $3,909.56
+
+Thank you for your business. Payment due within 30 days.

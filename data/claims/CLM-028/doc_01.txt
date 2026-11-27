@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+
+| Policy No.            | HO-2026-11584 |
+| Insured               | CASTELLANO, PRIYA |
+| Line / Coverage       | Homeowners HO-3 Dwelling |
+| Effective Date        | September 20, 2025 |
+| Exp1ration Date       | September 19, 2026 |
+| Deductible (per claim)| $1,000.00 |
+| Coverage Limit        | $150,000.00 |
+| Insurer Share         | 100% |
+
+Exclusions: Flood and surface water; Mold or fungus; Wear and tear; Earth movement

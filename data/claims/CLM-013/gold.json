@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-013",
+  "scenario": "amount_mismatch",
+  "claim_type": "property",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 3261.64,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-24886",
+        "insured_name": "OKAFOR, AISHA",
+        "coverage_type": "property",
+        "effective_date": "2025-12-20",
+        "expiry_date": "2026-12-19",
+        "deductible": 1000.0,
+        "coverage_limit": 150000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-24886",
+        "claimant_name": "Aisha Okafor",
+        "date_of_loss": "2026-03-18",
+        "claim_type": "property",
+        "claimed_amount": 4175.06
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Summit Restoration LLC",
+        "invoice_number": "INV-19778",
+        "invoice_date": "2026-03-24",
+        "subtotal": 3077.02,
+        "tax": 184.62,
+        "total": 3261.64
+      }
+    }
+  }
+}

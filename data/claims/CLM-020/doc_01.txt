@@ -1,0 +1,16 @@
+VALLEY ORTHOPEDIC ASSOCIATES
+PATIENT STATEMENT - ITEMIZED BILL
+Fax header: 0417 0932
+Staterncnt # : MB-247308
+Patient Name: Sorensen, Felix
+Service Date : 2026-02-23
+1nsurance : Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+99284 Emergency dept visit, high complexity   $591.23
+80053 Comprehensive metabolic panel           $783.42
+97110 Therapeutic exercise 15 min             $525.67
+----------------------------------------------------
+Amount Due    $1,900.32
+
+Questions about this bill? Contact patient financial services.

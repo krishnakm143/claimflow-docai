@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-007",
+  "scenario": "missing_document",
+  "claim_type": "property",
+  "route": "request_info",
+  "expected_payout": null,
+  "documented_amount": 4527.87,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-21294",
+        "claimant_name": "Omar D. Moreau",
+        "date_of_loss": "2026-01-07",
+        "claim_type": "property",
+        "claimed_amount": 4527.87
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "police_report",
+      "fields": {
+        "report_number": "RPT-26-656424",
+        "incident_date": "2026-01-07",
+        "reporting_party": "Omar D. Moreau",
+        "location": "Lakeview Dr & 3rd St"
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-21294",
+        "insured_name": "MOREAU, OMAR",
+        "coverage_type": "property",
+        "effective_date": "2025-09-17",
+        "expiry_date": "2026-09-16",
+        "deductible": 1000.0,
+        "coverage_limit": 150000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    }
+  }
+}

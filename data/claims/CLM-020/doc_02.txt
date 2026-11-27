@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+*** CONFIDENTIAL ***
+| P0licy No.            | HL-2025-75404 |
+| Insured               | SORENSEN, FELIX |
+| Line / Coverage       | Medical - Accident Plan |
+| Effective Date        | 2025-11-18 |
+| Expiration Date       | 2026-11-17 |
+| Deductible (per claim)| $250.00 |
+| Coverage Limit        | $600.00 |
+| Insurcr Share         | 80% |
+
+Exclusions: Cosmetic procedures; Experimental or investigational treatment; Self-inflicted injury

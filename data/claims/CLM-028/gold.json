@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-028",
+  "scenario": "inflated_amount",
+  "claim_type": "property",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 34879.54,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-11584",
+        "insured_name": "CASTELLANO, PRIYA",
+        "coverage_type": "property",
+        "effective_date": "2025-09-20",
+        "expiry_date": "2026-09-19",
+        "deductible": 1000.0,
+        "coverage_limit": 150000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "police_report",
+      "fields": {
+        "report_number": "RPT-26-911657",
+        "incident_date": "2026-03-18",
+        "reporting_party": "Priya J. Castellano",
+        "location": "Route 22 mile marker 14"
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-11584",
+        "claimant_name": "Priya J. Castellano",
+        "date_of_loss": "2026-03-18",
+        "claim_type": "property",
+        "claimed_amount": 34879.54
+      }
+    },
+    "doc_04.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-17666",
+        "invoice_date": "2026-03-23",
+        "subtotal": 32597.7,
+        "tax": 2281.84,
+        "total": 34879.54
+      }
+    }
+  }
+}

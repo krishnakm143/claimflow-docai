@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-017",
+  "scenario": "inflated_amount",
+  "claim_type": "health",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 11485.22,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2026-51745",
+        "insured_name": "KOWALSKI, YARA",
+        "coverage_type": "health",
+        "effective_date": "2026-01-11",
+        "expiry_date": "2027-01-10",
+        "deductible": 250.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Pinecrest Urgent Care",
+        "patient_name": "Kowalski, Yara",
+        "bill_number": "MB-798674",
+        "service_date": "2026-06-20",
+        "total_charges": 11485.22
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2026-51745",
+        "claimant_name": "Yara Kowalski",
+        "date_of_loss": "2026-06-20",
+        "claim_type": "health",
+        "claimed_amount": 11485.22
+      }
+    }
+  }
+}

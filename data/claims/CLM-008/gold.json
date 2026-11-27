@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-008",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 1629.7,
+  "documented_amount": 2537.13,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-33660",
+        "claimant_name": "Victor P. Oyelaran",
+        "date_of_loss": "2026-01-15",
+        "claim_type": "health",
+        "claimed_amount": 2537.13
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Oyelaran, Victor",
+        "bill_number": "MB-397953",
+        "service_date": "2026-01-15",
+        "total_charges": 2537.13
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-33660",
+        "insured_name": "Victor P. Oyelaran",
+        "coverage_type": "health",
+        "effective_date": "2025-11-11",
+        "expiry_date": "2026-11-10",
+        "deductible": 500.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

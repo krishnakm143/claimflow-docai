@@ -1,0 +1,17 @@
+PINECREST URGENT CARE
+PATIENT STATEMENT - ITEMIZED BILL
+
+Account / Bill No: MB-798674
+Patient: Kowalski, Yara
+Date of Service : 06/20/2026
+In5urance: Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+97110 Therapeutic exercise 15 min             $3,420.28
+72100 X-ray lumbar spine                      $2,423.63
+12002 Laceration repair 2.6-7.5cm             $2,03l.20
+73610 X-ray ankle complete                    $3,610.11
+----------------------------------------------------
+Total Charges  $11,485.22
+
+Questions about this bill? Contact patient financial services.

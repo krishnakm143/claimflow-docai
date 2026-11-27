@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-037",
+  "scenario": "clean",
+  "claim_type": "property",
+  "route": "auto_approve",
+  "expected_payout": 3689.88,
+  "documented_amount": 4689.88,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-80548",
+        "claimant_name": "Samuel Kowalski",
+        "date_of_loss": "2025-12-11",
+        "claim_type": "property",
+        "claimed_amount": 4689.88
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-80548",
+        "insured_name": "KOWALSKI, SAMUEL",
+        "coverage_type": "property",
+        "effective_date": "2025-06-16",
+        "expiry_date": "2026-06-15",
+        "deductible": 1000.0,
+        "coverage_limit": 100000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-36980",
+        "invoice_date": "2025-12-15",
+        "subtotal": 4383.07,
+        "tax": 306.81,
+        "total": 4689.88
+      }
+    }
+  }
+}

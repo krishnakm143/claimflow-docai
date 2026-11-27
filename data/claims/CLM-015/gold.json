@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-015",
+  "scenario": "clean",
+  "claim_type": "auto",
+  "route": "auto_approve",
+  "expected_payout": 4151.43,
+  "documented_amount": 5151.43,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Northgate Motor Works",
+        "invoice_number": "INV-41279",
+        "invoice_date": "2026-06-30",
+        "subtotal": 4814.42,
+        "tax": 337.01,
+        "total": 5151.43
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "PA-2026-90322",
+        "insured_name": "MOREAU, OMAR",
+        "coverage_type": "auto",
+        "effective_date": "2025-11-16",
+        "expiry_date": "2026-11-15",
+        "deductible": 1000.0,
+        "coverage_limit": 25000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Racing or speed contests",
+          "Wear and tear",
+          "Commercial or rideshare use",
+          "Intentional damage"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "PA-2026-90322",
+        "claimant_name": "Omar Moreau",
+        "date_of_loss": "2026-06-24",
+        "claim_type": "auto",
+        "claimed_amount": 5151.43
+      }
+    },
+    "doc_04.txt": {
+      "doc_type": "police_report",
+      "fields": {
+        "report_number": "RPT-26-151341",
+        "incident_date": "2026-06-24",
+        "reporting_party": "Omar C. Moreau",
+        "location": "Harbor Blvd near Pier 9"
+      }
+    }
+  }
+}

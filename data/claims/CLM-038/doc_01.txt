@@ -1,0 +1,18 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+Page 1 of 1
+Account / Bill No: MB-192432
+Patient: Nakamura, Yara
+Date of Service: 10-Jan-2026
+Insurance:  Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+12002 Laceration repair 2.6-7.5cm             $683.62
+J1100 Dexamethasone injection                 $206.80
+97110 Therapeutic exercise 15 min             $196.37
+73610 X-ray ankle complete                    $451.98
+80053 Comprehensive metabolic panel           $243.91
+----------------------------------------------------
+Total Charges ..... $1,782.68
+
+Questions about this bill? Contact patient financial services.

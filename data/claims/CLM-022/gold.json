@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-022",
+  "scenario": "name_mismatch",
+  "claim_type": "property",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 9245.99,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "police_report",
+      "fields": {
+        "report_number": "RPT-26-746327",
+        "incident_date": "2026-05-26",
+        "reporting_party": "Priya C. Petrov",
+        "location": "Route 22 mile marker 14"
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2025-36009",
+        "claimant_name": "Priya C. Petrov",
+        "date_of_loss": "2026-05-26",
+        "claim_type": "property",
+        "claimed_amount": 9245.99
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2025-36009",
+        "insured_name": "OYELARAN, FELIX",
+        "coverage_type": "property",
+        "effective_date": "2026-01-07",
+        "expiry_date": "2027-01-06",
+        "deductible": 2500.0,
+        "coverage_limit": 150000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_04.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-37254",
+        "invoice_date": "2026-06-06",
+        "subtotal": 8641.11,
+        "tax": 604.88,
+        "total": 9245.99
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+NORTHGATE MOTOR WORKS
+REPAIR ESTIMATE / INVOICE
+F0RM 12-B rev.3
+Invoice # : INV-68435
+Date : May 31, 2026
+Customer: A. Brennan
+Veh1clc : 2019 Honda Civic
+
+Description                             Amount
+Rear bumper cover - replace             $1,997.79
+Front bumper reinforcement              $2,199.06
+Frame straightening                     $811.39
+Paint & materials                       $1,111.69
+------------------------------------------------
+Subtotal ..... $6,119.93
+Sales Tax (7.0%)    $428.40
+TOTAL DUE    $6,548.33
+
+Thank you for your business. Payment due within 30 days.

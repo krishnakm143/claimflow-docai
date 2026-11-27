@@ -1,0 +1,217 @@
+{
+  "cv_classifier_accuracy_5fold": 1.0,
+  "standard": {
+    "claims": 40,
+    "classification_accuracy": 1.0,
+    "extraction_field_accuracy": 0.9893,
+    "extraction_by_doc_type": {
+      "claim_form": 0.97,
+      "invoice": 1.0,
+      "medical_bill": 0.9692,
+      "police_report": 0.9833,
+      "policy_schedule": 1.0
+    },
+    "fields_scored": 841,
+    "decision_accuracy": 1.0,
+    "confusion": {
+      "auto_approve": {
+        "auto_approve": 21
+      },
+      "escalate": {
+        "escalate": 14
+      },
+      "request_info": {
+        "request_info": 5
+      }
+    },
+    "per_scenario_accuracy": {
+      "above_authority": "1/1",
+      "amount_mismatch": "2/2",
+      "clean": "18/18",
+      "coverage_cap": "3/3",
+      "duplicate_invoice": "2/2",
+      "early_claim": "1/1",
+      "excluded_peril": "2/2",
+      "illegible_field": "2/2",
+      "inflated_amount": "2/2",
+      "missing_document": "3/3",
+      "name_mismatch": "2/2",
+      "outside_policy_period": "2/2"
+    },
+    "stp_rate": 0.525,
+    "gold_stp_rate": 0.525,
+    "payout_exact_accuracy": 1.0,
+    "fraud_scenario_recall": 1.0,
+    "avg_system_latency_ms": 40.9,
+    "p95_system_latency_ms": 51.0,
+    "modelled_aht_minutes": 7.05,
+    "baseline_manual_aht_minutes": 35.0,
+    "llm_mode": "offline-heuristic",
+    "sample_extraction_errors": [
+      {
+        "claim": "CLM-011",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Ines K. Nakamura",
+        "pred": "Ines K. Nakarnura"
+      },
+      {
+        "claim": "CLM-014",
+        "doc": "medical_bill",
+        "field": "patient_name",
+        "gold": "Moreau, Zara",
+        "pred": "Morcau, Zara"
+      },
+      {
+        "claim": "CLM-015",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Omar Moreau",
+        "pred": "Ornar Moreau"
+      },
+      {
+        "claim": "CLM-022",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Priya C. Petrov",
+        "pred": "Priya C. Pctrov"
+      },
+      {
+        "claim": "CLM-026",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Tomas G. Oyelaran",
+        "pred": "Tornas G. Oyelaran"
+      },
+      {
+        "claim": "CLM-029",
+        "doc": "medical_bill",
+        "field": "patient_name",
+        "gold": "Brennan, Yara",
+        "pred": "Brcnnan, Yara"
+      },
+      {
+        "claim": "CLM-033",
+        "doc": "police_report",
+        "field": "reporting_party",
+        "gold": "Ethan G. Brennan",
+        "pred": "Ethan G. Brcnnan"
+      },
+      {
+        "claim": "CLM-033",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Ethan G. Brennan",
+        "pred": "Ethan G. Brcnnan"
+      }
+    ]
+  },
+  "stress": {
+    "claims": 40,
+    "classification_accuracy": 1.0,
+    "extraction_field_accuracy": 0.9583,
+    "extraction_by_doc_type": {
+      "claim_form": 0.955,
+      "invoice": 0.9551,
+      "medical_bill": 0.95,
+      "police_report": 0.8906,
+      "policy_schedule": 0.975
+    },
+    "fields_scored": 840,
+    "decision_accuracy": 0.925,
+    "confusion": {
+      "escalate": {
+        "escalate": 13,
+        "request_info": 1
+      },
+      "auto_approve": {
+        "request_info": 2,
+        "auto_approve": 19
+      },
+      "request_info": {
+        "request_info": 5
+      }
+    },
+    "per_scenario_accuracy": {
+      "above_authority": "1/1",
+      "amount_mismatch": "1/2",
+      "clean": "16/18",
+      "coverage_cap": "3/3",
+      "duplicate_invoice": "2/2",
+      "early_claim": "1/1",
+      "excluded_peril": "2/2",
+      "illegible_field": "2/2",
+      "inflated_amount": "2/2",
+      "missing_document": "3/3",
+      "name_mismatch": "2/2",
+      "outside_policy_period": "2/2"
+    },
+    "stp_rate": 0.475,
+    "gold_stp_rate": 0.525,
+    "payout_exact_accuracy": 1.0,
+    "fraud_scenario_recall": 1.0,
+    "avg_system_latency_ms": 40.4,
+    "p95_system_latency_ms": 54.1,
+    "modelled_aht_minutes": 7.05,
+    "baseline_manual_aht_minutes": 35.0,
+    "llm_mode": "offline-heuristic",
+    "sample_extraction_errors": [
+      {
+        "claim": "CLM-001",
+        "doc": "policy_schedule",
+        "field": "expiry_date",
+        "gold": "2026-08-02",
+        "pred": null
+      },
+      {
+        "claim": "CLM-002",
+        "doc": "medical_bill",
+        "field": "patient_name",
+        "gold": "Varga, Tomas",
+        "pred": "Varga, Tornas"
+      },
+      {
+        "claim": "CLM-002",
+        "doc": "claim_form",
+        "field": "claimed_amount",
+        "gold": 2267.29,
+        "pred": null
+      },
+      {
+        "claim": "CLM-003",
+        "doc": "policy_schedule",
+        "field": "insured_name",
+        "gold": "Grace E. Montague",
+        "pred": null
+      },
+      {
+        "claim": "CLM-007",
+        "doc": "claim_form",
+        "field": "claimed_amount",
+        "gold": 5519.13,
+        "pred": null
+      },
+      {
+        "claim": "CLM-008",
+        "doc": "claim_form",
+        "field": "claimant_name",
+        "gold": "Amara G. Petrov",
+        "pred": "Arnara G. Petrov"
+      },
+      {
+        "claim": "CLM-010",
+        "doc": "invoice",
+        "field": "tax",
+        "gold": 557.68,
+        "pred": null
+      },
+      {
+        "claim": "CLM-011",
+        "doc": "claim_form",
+        "field": "claimed_amount",
+        "gold": 4981.02,
+        "pred": null
+      }
+    ]
+  }
+}

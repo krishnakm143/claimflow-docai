@@ -1,0 +1,20 @@
+OAKLINE ROOFING & EXTERIORS
+CONTRACTOR INVOICE
+
+Invoicc #: INV-41623
+Date: 01/30/2026
+Cust0mer: Sofia Ashworth
+Job S1te: 567 Cedar Lane
+
+Description                             Amount
+Window replacement                      $2,649.89
+Roof shingle replacement (12 sq)        $1,347.50
+Hardwood floor repair                   $2,689.15
+Electrical inspection                   $3,165.75
+Water extraction & drying               $1,178.63
+------------------------------------------------
+Subtotal  $11,030.92
+Sales Tax (6.0%)    $661.86
+TOTAL DUE    $11,692.78
+
+Thank you for your business. Payment due within 30 days.

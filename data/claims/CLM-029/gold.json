@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-029",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 1168.15,
+  "documented_amount": 1710.19,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-98237",
+        "claimant_name": "Yara Brennan",
+        "date_of_loss": "2026-09-26",
+        "claim_type": "health",
+        "claimed_amount": 1710.19
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "St. Brigid Community Hospital",
+        "patient_name": "Brennan, Yara",
+        "bill_number": "MB-195752",
+        "service_date": "2026-09-27",
+        "total_charges": 1710.19
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-98237",
+        "insured_name": "BRENNAN, YARA",
+        "coverage_type": "health",
+        "effective_date": "2026-01-10",
+        "expiry_date": "2027-01-09",
+        "deductible": 250.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

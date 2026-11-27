@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-005",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 1337.57,
+  "documented_amount": 1921.96,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-30096",
+        "insured_name": "Grace F. Brennan",
+        "coverage_type": "health",
+        "effective_date": "2025-08-12",
+        "expiry_date": "2026-08-11",
+        "deductible": 250.0,
+        "coverage_limit": 25000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Brennan, Grace",
+        "bill_number": "MB-981387",
+        "service_date": "2025-10-27",
+        "total_charges": 1921.96
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-30096",
+        "claimant_name": "Grace Brennan",
+        "date_of_loss": "2025-10-27",
+        "claim_type": "health",
+        "claimed_amount": 1921.96
+      }
+    }
+  }
+}

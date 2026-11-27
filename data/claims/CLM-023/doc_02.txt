@@ -1,0 +1,15 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+F0RM 12-B rev.3
+Statement #: MB-478159
+Patient Name: Ramanathan, Lucas
+Serv1ce Datc:  22-Nov-2025
+Insurancc: Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+70450 CT head w/o contrast                    $1,395.28
+29125 Splint application                      $1,488.87
+----------------------------------------------------
+Amount Due    $2,884.15
+
+Questions about this bill? Contact patient financial services.

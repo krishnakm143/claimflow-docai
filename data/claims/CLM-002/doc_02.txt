@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+-- scanned copy --
+| Policy No.            | HL-2026-36787 |
+| Insured               | CASTELLANO, GRACE |
+| L1nc / Coverage       | Medical - Accident Plan |
+| Effect1ve Date        | 02-Oct-2025 |
+| Expirat1on Date       | 01-Oct-2026 |
+| Deductible (per claim)| $250.00 |
+| Coveragc L1mit        | $25,000.00 |
+| Insurer Share         | 80% |
+
+Exclusions: Cosmetic procedures; Experimental or investigational treatment; Self-inflicted injury

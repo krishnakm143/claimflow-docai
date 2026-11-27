@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+Fax header: 0417 0932
+| Policy N0.            | HO-2026-80548 |
+| Insured               | KOWALSKI, SAMUEL |
+| Line / Coverage       | Home - Property Damage |
+| Effcctive Date        | 16-Jun-2025 |
+| Exp1ration Date       | 15-Jun-2026 |
+| Deductib1e (per cla1m)| $1,000.00 |
+| Coveragc Limit        | $100,000.00 |
+| Insurer Share         | 100% |
+
+Exclusions: Flood and surface water; Mold or fungus; Wear and tear; Earth movement

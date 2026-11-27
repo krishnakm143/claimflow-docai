@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-009",
+  "scenario": "coverage_cap",
+  "claim_type": "auto",
+  "route": "auto_approve",
+  "expected_payout": 1000.0,
+  "documented_amount": 1969.13,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "police_report",
+      "fields": {
+        "report_number": "RPT-26-729829",
+        "incident_date": "2026-02-22",
+        "reporting_party": "Omar W. Ramanathan",
+        "location": "Elm St & 5th Ave"
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "PA-2026-60035",
+        "insured_name": "RAMANATHAN, OMAR",
+        "coverage_type": "auto",
+        "effective_date": "2025-07-22",
+        "expiry_date": "2026-07-21",
+        "deductible": 500.0,
+        "coverage_limit": 1000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Racing or speed contests",
+          "Wear and tear",
+          "Commercial or rideshare use",
+          "Intentional damage"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Keystone Auto Body",
+        "invoice_number": "INV-34792",
+        "invoice_date": "2026-02-28",
+        "subtotal": 1840.31,
+        "tax": 128.82,
+        "total": 1969.13
+      }
+    },
+    "doc_04.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "PA-2026-60035",
+        "claimant_name": "Omar W. Ramanathan",
+        "date_of_loss": "2026-02-22",
+        "claim_type": "auto",
+        "claimed_amount": 1969.13
+      }
+    }
+  }
+}

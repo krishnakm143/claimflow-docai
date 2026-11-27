@@ -1,0 +1,18 @@
+NORTHGATE MOTOR WORKS
+REPAIR ESTIMATE / INVOICE
+
+Invoice #: INV-53389
+Date : 2025-10-22
+Cust0mer:  Felix Ishikawa
+Vehicle : 2020 Mazda 3
+
+Description                             Amount
+Rear bumper cover - replace             $387.57
+Wheel alignment                         $487.04
+Windshield replacement                  $840.64
+------------------------------------------------
+5ubtotal    $1,715.25
+Sales Tax (7.0%)  $120.07
+TOTAL DUE    $1,835.32
+
+Thank you for your business. Payment due within 30 days.

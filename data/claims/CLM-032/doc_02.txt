@@ -1,0 +1,15 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+-- scanned copy --
+Account / Bill No:  MB-126914
+Patient:  Sorensen, Tomas
+Date of Service: 2025-11-04
+Insurance: Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+97110 Therapeutic exercise 15 min             $827.24
+72100 X-ray lumbar spine                      $1,531.56
+----------------------------------------------------
+Total Charges ..... $2,358.80
+
+Questions about this bill? Contact patient financial services.

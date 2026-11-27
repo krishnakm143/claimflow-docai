@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-038",
+  "scenario": "illegible_field",
+  "claim_type": "health",
+  "route": "request_info",
+  "expected_payout": null,
+  "documented_amount": 1782.68,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Nakamura, Yara",
+        "bill_number": "MB-192432",
+        "service_date": "2026-01-10",
+        "total_charges": 1782.68
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-44279",
+        "claimant_name": "Yara Nakamura",
+        "date_of_loss": null,
+        "claim_type": "health",
+        "claimed_amount": 1782.68
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-44279",
+        "insured_name": "NAKAMURA, YARA",
+        "coverage_type": "health",
+        "effective_date": "2025-10-05",
+        "expiry_date": "2026-10-04",
+        "deductible": 250.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

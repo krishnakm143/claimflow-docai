@@ -1,0 +1,19 @@
+BAYVIEW COLLISION CENTER
+REPAIR ESTIMATE / INVOICE
+F0RM 12-B rev.3
+Invoice # : INV-53955
+Date: May 5, 2026
+Customer:  Yara Montague
+Vehiclc:  2021 Toyota RAV4
+
+Description                             Amount
+Headlamp assembly LH                    $358.90
+Paint & materials                       $417.69
+Quarter panel repair                    $423.74
+Rear bumper cover - replace             $534.09
+------------------------------------------------
+Subtotal    $1,734.42
+Sales Tax (6.0%) ..... $104.07
+TOTAL DUE    $1,838.49
+
+Thank you for your business. Payment due within 30 days.

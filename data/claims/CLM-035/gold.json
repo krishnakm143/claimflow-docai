@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-035",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 2012.22,
+  "documented_amount": 3015.27,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2026-46869",
+        "claimant_name": "Zara Ramanathan",
+        "date_of_loss": "2025-11-28",
+        "claim_type": "health",
+        "claimed_amount": 3015.27
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Valley Orthopedic Associates",
+        "patient_name": "Ramanathan, Zara",
+        "bill_number": "MB-712409",
+        "service_date": "2025-11-29",
+        "total_charges": 3015.27
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2026-46869",
+        "insured_name": "RAMANATHAN, ZARA",
+        "coverage_type": "health",
+        "effective_date": "2025-07-09",
+        "expiry_date": "2026-07-08",
+        "deductible": 500.0,
+        "coverage_limit": 25000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

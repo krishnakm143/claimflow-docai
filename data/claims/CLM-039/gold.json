@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-039",
+  "scenario": "missing_document",
+  "claim_type": "auto",
+  "route": "request_info",
+  "expected_payout": null,
+  "documented_amount": 2279.54,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Bayview Collision Center",
+        "invoice_number": "INV-52449",
+        "invoice_date": "2026-03-06",
+        "subtotal": 2130.41,
+        "tax": 149.13,
+        "total": 2279.54
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "PA-2026-97911",
+        "insured_name": "Amara T. Petrov",
+        "coverage_type": "auto",
+        "effective_date": "2025-12-12",
+        "expiry_date": "2026-12-11",
+        "deductible": 1000.0,
+        "coverage_limit": 50000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Racing or speed contests",
+          "Wear and tear",
+          "Commercial or rideshare use",
+          "Intentional damage"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "PA-2026-97911",
+        "claimant_name": "Amara T. Petrov",
+        "date_of_loss": "2026-02-28",
+        "claim_type": "auto",
+        "claimed_amount": 2279.54
+      }
+    }
+  }
+}

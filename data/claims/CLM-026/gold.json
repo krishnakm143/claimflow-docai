@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-026",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 2165.79,
+  "documented_amount": 3207.24,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2026-57278",
+        "claimant_name": "Tomas G. Oyelaran",
+        "date_of_loss": "2025-12-25",
+        "claim_type": "health",
+        "claimed_amount": 3207.24
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Valley Orthopedic Associates",
+        "patient_name": "Oyelaran, Tomas",
+        "bill_number": "MB-808521",
+        "service_date": "2025-12-25",
+        "total_charges": 3207.24
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2026-57278",
+        "insured_name": "Tomas G. Oyelaran",
+        "coverage_type": "health",
+        "effective_date": "2025-09-12",
+        "expiry_date": "2026-09-11",
+        "deductible": 500.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

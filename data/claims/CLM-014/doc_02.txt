@@ -1,0 +1,17 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+Fax header: 0417 0932
+Account / Bill N0: MB-563006
+Patient: Morcau, Zara
+Date of Service : 2026-01-21
+Insurance:  Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+70450 CT head w/o contrast                    $719.23
+73610 X-ray ankle complete                    $672.90
+J1100 Dexamethasone injection                 $521.32
+97110 Therapeutic exercise 15 min             $413.85
+----------------------------------------------------
+Total Charges  $2,327.30
+
+Questions about this bill? Contact patient financial services.

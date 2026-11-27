@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-023",
+  "scenario": "excluded_peril",
+  "claim_type": "health",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 2884.15,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-31030",
+        "claimant_name": "Lucas Ramanathan",
+        "date_of_loss": "2025-11-22",
+        "claim_type": "health",
+        "claimed_amount": 2884.15
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Ramanathan, Lucas",
+        "bill_number": "MB-478159",
+        "service_date": "2025-11-22",
+        "total_charges": 2884.15
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-31030",
+        "insured_name": "RAMANATHAN, LUCAS",
+        "coverage_type": "health",
+        "effective_date": "2025-07-02",
+        "expiry_date": "2026-07-01",
+        "deductible": 250.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

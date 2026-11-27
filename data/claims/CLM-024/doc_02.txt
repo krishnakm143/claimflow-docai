@@ -1,0 +1,18 @@
+NORTHGATE MOTOR WORKS
+REPAIR ESTIMATE / INVOICE
+Page 1 of 1
+Invoice # : INV-60467
+Date: April 28, 2026
+Customer : Hannah Ruiz
+Vehiclc: 2017 Ford Escape
+
+Description                             Amount
+Body labor 6.5 hrs @ $95/hr             $1,339.17
+Frame straightening                     $482.38
+Front bumper reinforcement              $932.47
+------------------------------------------------
+Subtotal  $2,754.02
+Salc5 Tax (7.0%) ..... $192.78
+TOTAL DUE ..... $2,946.80
+
+Thank you for your business. Payment due within 30 days.

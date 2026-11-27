@@ -1,0 +1,21 @@
+KEYSTONE AUTO BODY
+REPAIR ESTIMATE / INVOICE
+Page 1 of 1
+Invoice #: INV-34792
+Date:  2026-02-28
+Customer: Omar Ramanathan
+Vehicle:  2017 Ford Escape
+
+Description                             Amount
+Wheel alignment                         $186.30
+Front bumper reinforcement              $300.39
+Door shell R/F replace                  $404.81
+Body labor 6.5 hrs @ $95/hr             $400.91
+Frame straightening                     $281.39
+Rear bumper cover - replace             $266.51
+------------------------------------------------
+Subtotal ..... $1,840.31
+Salc5 Tax (7.0%)    $128.82
+TOTAL DUE  $1,969.13
+
+Thank you for your business. Payment due within 30 days.

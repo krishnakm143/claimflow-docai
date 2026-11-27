@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    image: claimflow:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
+    restart: unless-stopped

@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+*** CONFIDENTIAL ***
+| Policy No.            | HL-2025-33660 |
+| Insured               | Victor P. Oyelaran |
+| Line / Coverage       | Medical - Accident Plan |
+| Effective Date        | 2025-11-11 |
+| Expiration Date       | 2026-11-10 |
+| Deductible (per claim)| $500.00 |
+| Coverage Limit        | $10,000.00 |
+| Insurer Share         | 80% |
+
+Exclusions: Cosmetic procedures; Experimental or investigational treatment; Self-inflicted injury

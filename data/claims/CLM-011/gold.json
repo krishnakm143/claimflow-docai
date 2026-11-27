@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-011",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 793.55,
+  "documented_amount": 1241.94,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-76176",
+        "claimant_name": "Ines K. Nakamura",
+        "date_of_loss": "2026-05-01",
+        "claim_type": "health",
+        "claimed_amount": 1241.94
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Nakamura, Ines",
+        "bill_number": "MB-283704",
+        "service_date": "2026-05-01",
+        "total_charges": 1241.94
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-76176",
+        "insured_name": "NAKAMURA, INES",
+        "coverage_type": "health",
+        "effective_date": "2026-01-15",
+        "expiry_date": "2027-01-14",
+        "deductible": 250.0,
+        "coverage_limit": 25000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-001",
+  "scenario": "clean",
+  "claim_type": "property",
+  "route": "auto_approve",
+  "expected_payout": 2188.97,
+  "documented_amount": 3188.97,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-92657",
+        "invoice_date": "2026-07-28",
+        "subtotal": 2980.35,
+        "tax": 208.62,
+        "total": 3188.97
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2025-19494",
+        "insured_name": "Nora E. Moreau",
+        "coverage_type": "property",
+        "effective_date": "2025-12-28",
+        "expiry_date": "2026-12-27",
+        "deductible": 1000.0,
+        "coverage_limit": 150000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2025-19494",
+        "claimant_name": "Nora Moreau",
+        "date_of_loss": "2026-07-25",
+        "claim_type": "property",
+        "claimed_amount": 3188.97
+      }
+    }
+  }
+}

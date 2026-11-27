@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-004",
+  "scenario": "outside_policy_period",
+  "claim_type": "property",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 3648.14,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-68844",
+        "insured_name": "FELDMAN, HANNAH",
+        "coverage_type": "property",
+        "effective_date": "2025-08-03",
+        "expiry_date": "2026-08-02",
+        "deductible": 1000.0,
+        "coverage_limit": 100000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Summit Restoration LLC",
+        "invoice_number": "INV-23034",
+        "invoice_date": "2025-06-28",
+        "subtotal": 3441.64,
+        "tax": 206.5,
+        "total": 3648.14
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-68844",
+        "claimant_name": "Hannah T. Feldman",
+        "date_of_loss": "2025-06-25",
+        "claim_type": "property",
+        "claimed_amount": 3648.14
+      }
+    }
+  }
+}

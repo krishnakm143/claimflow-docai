@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+
+| Policy No.            | PA-2026-90322 |
+| Insured               | MOREAU, OMAR |
+| Line / Coverage       | Motor Vehicle Physical Damage |
+| Effective Date        | 2025-11-16 |
+| Expiration Date       | 2026-11-15 |
+| Deductible (per c1a1m)| $1,000.00 |
+| C0verage Limit        | $25,000.00 |
+| Insurer Share         | 100% |
+
+Exclusions: Racing or speed contests; Wear and tear; Commercial or rideshare use; Intentional damage

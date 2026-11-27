@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-020",
+  "scenario": "coverage_cap",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 600.0,
+  "documented_amount": 1900.32,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Valley Orthopedic Associates",
+        "patient_name": "Sorensen, Felix",
+        "bill_number": "MB-247308",
+        "service_date": "2026-02-23",
+        "total_charges": 1900.32
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-75404",
+        "insured_name": "SORENSEN, FELIX",
+        "coverage_type": "health",
+        "effective_date": "2025-11-18",
+        "expiry_date": "2026-11-17",
+        "deductible": 250.0,
+        "coverage_limit": 600.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-75404",
+        "claimant_name": "Felix B. Sorensen",
+        "date_of_loss": "2026-02-23",
+        "claim_type": "health",
+        "claimed_amount": 1900.32
+      }
+    }
+  }
+}

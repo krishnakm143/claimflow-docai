@@ -1,0 +1,18 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+*** CONFIDENTIAL ***
+Statcment # : MB-397953
+Patient Name : Oyelaran, Victor
+Service Date:  2026-01-15
+In5urance: Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+70450 CT head w/o contrast                    $561.31
+99284 Emergency dept visit, high complexity   $393.45
+72100 X-ray lumbar spine                      $699.74
+97110 Therapeutic exercise 15 min             $409.58
+29125 Splint application                      $473.05
+----------------------------------------------------
+Amount Due    $2,537.13
+
+Questions about this bill? Contact patient financial services.

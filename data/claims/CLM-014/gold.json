@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-014",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 1661.84,
+  "documented_amount": 2327.3,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2025-13663",
+        "insured_name": "MOREAU, ZARA",
+        "coverage_type": "health",
+        "effective_date": "2025-11-07",
+        "expiry_date": "2026-11-06",
+        "deductible": 250.0,
+        "coverage_limit": 10000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "Lakeshore Medical Group",
+        "patient_name": "Moreau, Zara",
+        "bill_number": "MB-563006",
+        "service_date": "2026-01-21",
+        "total_charges": 2327.3
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2025-13663",
+        "claimant_name": "Zara Moreau",
+        "date_of_loss": "2026-01-21",
+        "claim_type": "health",
+        "claimed_amount": 2327.3
+      }
+    }
+  }
+}

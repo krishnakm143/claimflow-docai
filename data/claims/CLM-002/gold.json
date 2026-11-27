@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-002",
+  "scenario": "clean",
+  "claim_type": "health",
+  "route": "auto_approve",
+  "expected_payout": 1236.95,
+  "documented_amount": 1796.19,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HL-2026-36787",
+        "claimant_name": "Grace S. Castellano",
+        "date_of_loss": "2026-05-17",
+        "claim_type": "health",
+        "claimed_amount": 1796.19
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HL-2026-36787",
+        "insured_name": "CASTELLANO, GRACE",
+        "coverage_type": "health",
+        "effective_date": "2025-10-02",
+        "expiry_date": "2026-10-01",
+        "deductible": 250.0,
+        "coverage_limit": 25000.0,
+        "coinsurance": 0.8,
+        "exclusions": [
+          "Cosmetic procedures",
+          "Experimental or investigational treatment",
+          "Self-inflicted injury"
+        ]
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "medical_bill",
+      "fields": {
+        "provider": "St. Brigid Community Hospital",
+        "patient_name": "Castellano, Grace",
+        "bill_number": "MB-860006",
+        "service_date": "2026-05-17",
+        "total_charges": 1796.19
+      }
+    }
+  }
+}

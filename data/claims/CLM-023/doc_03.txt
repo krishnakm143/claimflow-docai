@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+F0RM 12-B rev.3
+| Po1icy N0.            | HL-2025-31030 |
+| In5ured               | RAMANATHAN, LUCAS |
+| Line / Coverage       | Medical - Accident Plan |
+| Effective Date        | 2025-07-02 |
+| Expiration Date       | 2026-07-01 |
+| Deductible (per claim)| $250.00 |
+| Coverage Limit        | $10,000.00 |
+| Insurer Share         | 80% |
+
+Exclusions: Cosmetic procedures; Experimental or investigational treatment; Self-inflicted injury

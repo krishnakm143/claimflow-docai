@@ -1,0 +1,18 @@
+LAKESHORE MEDICAL GROUP
+PATIENT STATEMENT - ITEMIZED BILL
+Fax header: 0417 0932
+Statement #: MB-283704
+Patient Name:  Nakamura, Ines
+Scrv1ce Date : 01-May-2026
+In5urance: Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+99284 Emergency dept visit, high complexity   $102.87
+73610 X-ray ankle complete                    $194.55
+70450 CT head w/o contrast                    $358.56
+97110 Therapeutic exercise 15 min             $28O.49
+12002 Laceration repair 2.6-7.5cm             $305.47
+----------------------------------------------------
+Amount Due  $1,241.94
+
+Questions about this bill? Contact patient financial services.

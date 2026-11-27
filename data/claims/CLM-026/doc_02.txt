@@ -1,0 +1,15 @@
+VALLEY ORTHOPEDIC ASSOCIATES
+PATIENT STATEMENT - ITEMIZED BILL
+
+Statement # : MB-808521
+Patient Name : Oyelaran, Tomas
+Service Date: 2025-12-25
+Insurance : Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+J1100 Dexamethasone injection                 $2,088.33
+29125 Splint application                      $1,118.91
+----------------------------------------------------
+Am0unt Due    $3,207.24
+
+Questions about this bill? Contact patient financial services.

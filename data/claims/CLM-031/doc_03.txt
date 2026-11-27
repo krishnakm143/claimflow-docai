@@ -1,0 +1,13 @@
+HARBORLINE MUTUAL INSURANCE CO.
+DECLARATIONS
+F0RM 12-B rev.3
+| Policy N0.            | HO-2025-53795 |
+| Insured               | Daniel M. Sorensen |
+| Line / C0verage       | Homeowners HO-3 Dwelling |
+| Effective Date        | January 18, 2026 |
+| Expiration Date       | January 17, 2027 |
+| Deductible (per claim)| $1,000.00 |
+| Coverage Lirnit       | $100,000.00 |
+| Insurer Share         | 100% |
+
+Exclusions: Flood and surface water; Mold or fungus; Wear and tear; Earth movement

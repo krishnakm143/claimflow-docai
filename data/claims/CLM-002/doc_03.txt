@@ -1,0 +1,18 @@
+ST. BRIGID COMMUNITY HOSPITAL
+PATIENT STATEMENT - ITEMIZED BILL
+-- scanned copy --
+Acc0unt / Bill No : MB-860006
+Paticnt: Castellano, Grace
+Date of Service : 2026-05-17
+Insurance : Harborline Mutual Insurance Co.
+
+CPT  Description                              Charge
+29125 Splint application                      $163.04
+80053 Comprehensive metabolic panel           $496.60
+72100 X-ray lumbar spine                      $409.53
+73610 X-ray ankle complete                    $309.14
+70450 CT head w/o contrast                    $417.88
+----------------------------------------------------
+Total Charges  $1,796.19
+
+Questions about this bill? Contact patient financial services.

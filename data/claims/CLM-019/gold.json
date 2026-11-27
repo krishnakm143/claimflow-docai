@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-019",
+  "scenario": "outside_policy_period",
+  "claim_type": "property",
+  "route": "escalate",
+  "expected_payout": null,
+  "documented_amount": 9717.6,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": "HO-2026-69719",
+        "claimant_name": "Felix G. Achebe",
+        "date_of_loss": "2025-08-26",
+        "claim_type": "property",
+        "claimed_amount": 9717.6
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "Oakline Roofing & Exteriors",
+        "invoice_number": "INV-95723",
+        "invoice_date": "2025-09-03",
+        "subtotal": 9167.55,
+        "tax": 550.05,
+        "total": 9717.6
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2026-69719",
+        "insured_name": "Felix G. Achebe",
+        "coverage_type": "property",
+        "effective_date": "2025-09-13",
+        "expiry_date": "2026-09-12",
+        "deductible": 1000.0,
+        "coverage_limit": 100000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    }
+  }
+}

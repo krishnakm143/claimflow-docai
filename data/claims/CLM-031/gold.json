@@ -1,0 +1,50 @@
+{
+  "claim_id": "CLM-031",
+  "scenario": "illegible_field",
+  "claim_type": "property",
+  "route": "request_info",
+  "expected_payout": null,
+  "documented_amount": 3418.62,
+  "documents": {
+    "doc_01.txt": {
+      "doc_type": "claim_form",
+      "fields": {
+        "policy_number": null,
+        "claimant_name": "Daniel Sorensen",
+        "date_of_loss": "2026-07-09",
+        "claim_type": "property",
+        "claimed_amount": 3418.62
+      }
+    },
+    "doc_02.txt": {
+      "doc_type": "invoice",
+      "fields": {
+        "vendor": "BrightPath Plumbing",
+        "invoice_number": "INV-77805",
+        "invoice_date": "2026-07-21",
+        "subtotal": 3165.39,
+        "tax": 253.23,
+        "total": 3418.62
+      }
+    },
+    "doc_03.txt": {
+      "doc_type": "policy_schedule",
+      "fields": {
+        "policy_number": "HO-2025-53795",
+        "insured_name": "Daniel M. Sorensen",
+        "coverage_type": "property",
+        "effective_date": "2026-01-18",
+        "expiry_date": "2027-01-17",
+        "deductible": 1000.0,
+        "coverage_limit": 100000.0,
+        "coinsurance": 1.0,
+        "exclusions": [
+          "Flood and surface water",
+          "Mold or fungus",
+          "Wear and tear",
+          "Earth movement"
+        ]
+      }
+    }
+  }
+}
