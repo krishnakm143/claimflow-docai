@@ -8,5 +8,5 @@ services:
       - path: .env
         required: false
     environment:
-      LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
+      LLM_MODEL: ${LLM_MODEL:-}
     restart: unless-stopped

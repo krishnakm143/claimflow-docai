@@ -9,6 +9,8 @@
 
 ClaimFlow takes a claim packet of messy, OCR'd documents (claim form, repair estimate or medical bill, police report, policy schedule). It works out what each document is, pulls typed fields out of each one with a confidence score per field, and checks that the documents agree with each other. It then scores fraud risk and either pays the claim, asks the claimant for missing information, or pauses the workflow for an adjuster. When the adjuster decides, the workflow picks up again from its checkpoint, and every step goes into an audit trail.
 
+> **LLM providers:** set `GROQ_API_KEY` (free tier, `openai/gpt-oss-120b`, used first) or `ANTHROPIC_API_KEY` (Claude). `LLM_PROVIDER` picks one, `LLM_OFFLINE=1` forces offline. The Claude instructions below apply to either key.
+
 ## Why this matters
 
 Most P&C and health claims are low-value and look much alike. Even so, adjusters still spend most of their time re-keying documents and checking them against each other by hand. The useful automation is **not** "let an LLM decide claims". It is a set of controlled steps:
