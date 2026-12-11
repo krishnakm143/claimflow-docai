@@ -17,9 +17,11 @@ from .config import (
     AMOUNT_TOLERANCE_PCT,
     MIN_FIELD_CONFIDENCE,
     NAME_MATCH_THRESHOLD,
+    POLICY_CURRENCY,
     REQUIRED_DOCS,
 )
 from .llm import LLMClient
+from .safety import UNTRUSTED_NOTICE, wrap_untrusted
 from .schemas import Check, ExclusionAssessment
 
 
@@ -96,8 +98,9 @@ def assess_exclusions(description: str, exclusions: list[str], llm: LLMClient) -
         system=("You are a claims coverage analyst. Decide which listed policy exclusions clearly "
                 "apply to the loss description. Only list exclusions copied verbatim from the list. "
                 "Be conservative: if the description does not clearly describe the excluded peril, "
-                "do not list it."),
-        prompt=f"Loss description:\n{description}\n\nPolicy exclusions:\n" + "\n".join(f"- {e}" for e in exclusions),
+                "do not list it. " + UNTRUSTED_NOTICE),
+        prompt=f"Loss description:\n{wrap_untrusted(description)}\n\nPolicy exclusions:\n"
+               + "\n".join(f"- {e}" for e in exclusions),
         schema=ExclusionAssessment,
         fallback=lambda: keyword_exclusions(description, exclusions),
     )
@@ -121,7 +124,9 @@ class PacketView:
 
     @property
     def documented_amount(self) -> float | None:
-        return self.f("invoice", "total") or self.f("medical_bill", "total_charges")
+        # "is not None", not "or": an invoice total of 0.00 is a value to check, not a missing one
+        inv = self.f("invoice", "total")
+        return inv if inv is not None else self.f("medical_bill", "total_charges")
 
     @property
     def bill_doc(self) -> str:
@@ -140,18 +145,74 @@ def resolve_claim_type(ex: dict[str, dict]) -> str | None:
     return None
 
 
-def validate(ex: dict[str, dict], llm: LLMClient) -> tuple[list[Check], dict]:
+# Fields compared when a packet holds two documents of the same type.
+KEY_FIELDS: dict[str, list[str]] = {
+    "claim_form": ["policy_number", "claimant_name", "date_of_loss", "claimed_amount"],
+    "invoice": ["invoice_number", "total"],
+    "medical_bill": ["bill_number", "total_charges"],
+    "policy_schedule": ["policy_number", "effective_date", "expiry_date", "deductible", "coverage_limit"],
+    "police_report": ["report_number", "incident_date"],
+}
+
+
+def _same(a, b) -> bool:
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= 0.01
+    return re.sub(r"[^a-z0-9]", "", str(a).lower()) == re.sub(r"[^a-z0-9]", "", str(b).lower())
+
+
+def _fmt(v) -> str:
+    return f"{v:,.2f}" if isinstance(v, float) else str(v)
+
+
+def duplicate_checks(ex: dict[str, dict], duplicates: list[dict]) -> list[Check]:
+    """Compare every extra document with the one that was used for its type.
+
+    Two invoices that disagree may be two separate bills or two versions of one bill; the system
+    does not guess which, so a disagreement is a hard check for a human. An identical copy is only
+    surfaced as a warning."""
+    checks = []
+    for dup in duplicates:
+        dtype = dup["_doc_type"]
+        primary = ex.get(dtype, {})
+        diffs = []
+        for f in KEY_FIELDS.get(dtype, []):
+            a = (primary.get(f) or {}).get("value")
+            b = (dup.get(f) or {}).get("value")
+            if a not in (None, "") and b not in (None, "") and not _same(a, b):
+                diffs.append(f"{f} {_fmt(a)} vs {_fmt(b)}")
+        src = f"{primary.get('_source')} vs {dup.get('_source')}"
+        if diffs:
+            checks.append(Check(name=f"conflicting_{dtype}", passed=False, severity="hard",
+                                detail=f"two {dtype.replace('_', ' ')}s disagree ({src}): {'; '.join(diffs)}"))
+        else:
+            checks.append(Check(name=f"duplicate_copy_{dtype}", passed=False, severity="warn",
+                                detail=f"{src} carry the same key fields; only one is used"))
+    return checks
+
+
+def validate(ex: dict[str, dict], llm: LLMClient, classified: list[dict] | None = None,
+             duplicates: list[dict] | None = None, today: date | None = None) -> tuple[list[Check], dict]:
     """Run all cross-document checks. Returns checks + derived facts used downstream."""
     ctype = resolve_claim_type(ex)
     p = PacketView(ctype, ex)
     checks: list[Check] = []
     facts: dict = {"claim_type": ctype}
+    classified = classified or []
+
+    # 0. intake: blank or unrecognised pages are never extracted from -----------------------
+    skipped = [f"{c['filename']} ({c['status']})" for c in classified if c.get("status", "ok") != "ok"]
+    if skipped:
+        checks.append(Check(name="documents_recognised", passed=False, severity="warn",
+                            detail=f"not used: {', '.join(skipped)}"))
 
     # 1. completeness -------------------------------------------------------------
     required = REQUIRED_DOCS.get(ctype or "", ["claim_form", "policy_schedule"])
     missing_docs = [d for d in required if d not in ex]
-    checks.append(Check(name="required_documents", passed=not missing_docs, severity="missing",
-                        detail=f"missing: {', '.join(missing_docs)}" if missing_docs else "all present"))
+    detail = f"missing: {', '.join(missing_docs)}" if missing_docs else "all present"
+    if missing_docs and skipped:
+        detail += f" (unusable pages: {', '.join(skipped)})"
+    checks.append(Check(name="required_documents", passed=not missing_docs, severity="missing", detail=detail))
 
     req_fields = [("claim_form", "policy_number"), ("claim_form", "claimant_name"),
                   ("claim_form", "date_of_loss"), ("claim_form", "claimed_amount"),
@@ -189,6 +250,9 @@ def validate(ex: dict[str, dict], llm: LLMClient) -> tuple[list[Check], dict]:
     exp = parse_iso(p.f("policy_schedule", "expiry_date"))
     facts.update(loss_date=loss.isoformat() if loss else None,
                  policy_effective=eff.isoformat() if eff else None)
+    if loss and today and loss > today:
+        checks.append(Check(name="loss_date_not_in_future", passed=False, severity="hard",
+                            detail=f"loss date {loss} is after today ({today})"))
     if loss and eff and exp:
         inside = eff <= loss <= exp
         checks.append(Check(name="loss_within_policy_period", passed=inside, severity="hard",
@@ -204,6 +268,17 @@ def validate(ex: dict[str, dict], llm: LLMClient) -> tuple[list[Check], dict]:
     claimed = p.f("claim_form", "claimed_amount")
     documented = p.documented_amount
     facts.update(claimed_amount=claimed, documented_amount=documented)
+    bad = [f"{label} {v:,.2f}" for label, v in (("claimed", claimed), ("documented", documented))
+           if v is not None and v <= 0]
+    if bad:
+        checks.append(Check(name="amounts_positive", passed=False, severity="hard",
+                            detail=f"amounts must be above zero: {', '.join(bad)}"))
+    currencies = sorted({cur for c in classified if c.get("status", "ok") == "ok" for cur in c.get("currencies", [])})
+    foreign = [cur for cur in currencies if cur != POLICY_CURRENCY]
+    if foreign:
+        checks.append(Check(name="currency_matches_policy", passed=False, severity="hard",
+                            detail=f"documents mention {', '.join(currencies)}; policy currency is {POLICY_CURRENCY} "
+                                   "and amounts are not converted"))
     if claimed is not None and documented is not None:
         diff = abs(claimed - documented)
         ok = diff <= max(AMOUNT_TOLERANCE_ABS, AMOUNT_TOLERANCE_PCT * documented)
@@ -230,7 +305,10 @@ def validate(ex: dict[str, dict], llm: LLMClient) -> tuple[list[Check], dict]:
         checks.append(Check(name="police_report_date_match", passed=abs((inc - loss).days) <= 2,
                             severity="warn", detail=f"incident {inc} vs loss {loss}"))
 
-    # 6. exclusions -----------------------------------------------------------------
+    # 6. documents that appear twice ----------------------------------------------------------
+    checks += duplicate_checks(ex, duplicates or [])
+
+    # 7. exclusions -----------------------------------------------------------------
     excl = (ex.get("policy_schedule", {}).get("exclusions") or {}).get("value") or []
     desc = p.f("claim_form", "description") or ""
     if excl and desc:

@@ -31,5 +31,12 @@ ZSCORE_HIGH = 2.5
 ZSCORE_MEDIUM = 2.0
 RISK_ESCALATE = 0.70  # noisy-OR of all fraud signal scores
 
+# Document intake guards.
+MIN_READABLE_CHARS = 20  # fewer letters/digits than this -> the page is treated as blank/unreadable
+MIN_CLASSIFIER_CONFIDENCE = 0.60  # below this the page is "unrecognised" and never extracted from
+POLICY_CURRENCY = "USD"  # amounts in any other currency are not converted; a human must look
+MAX_DOCUMENT_CHARS = 200_000  # per document, enforced at the API
+MAX_PACKET_CHARS = 1_000_000  # whole packet, enforced at the API
+
 # Modelled handling-time assumptions (minutes) used by the evaluator to estimate AHT.
 MANUAL_MINUTES = {"baseline_full_manual": 35.0, "escalate": 18.0, "request_info": 6.0}

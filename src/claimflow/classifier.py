@@ -15,6 +15,7 @@ from sklearn.linear_model import SGDClassifier
 from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import Pipeline, make_pipeline
 
+from .config import MIN_CLASSIFIER_CONFIDENCE, MIN_READABLE_CHARS
 from .generator import training_corpus
 from .schemas import ClassifiedDoc, DocType
 
@@ -46,8 +47,14 @@ class DocClassifier:
 
     def classify(self, filename: str, text: str) -> ClassifiedDoc:
         doc_type, conf = self.predict([text])[0]
+        if sum(ch.isalnum() for ch in text) < MIN_READABLE_CHARS:
+            status = "unreadable"  # blank or near-blank page: the model would still guess a type
+        elif conf < MIN_CLASSIFIER_CONFIDENCE:
+            status = "unrecognised"  # e.g. a cover letter or a document from another domain
+        else:
+            status = "ok"
         return ClassifiedDoc(filename=filename, doc_type=doc_type, confidence=round(conf, 4),
-                             text_sha256=hashlib.sha256(normalize_text(text).encode()).hexdigest())
+                             text_sha256=hashlib.sha256(normalize_text(text).encode()).hexdigest(), status=status)
 
 
 def normalize_text(text: str) -> str:

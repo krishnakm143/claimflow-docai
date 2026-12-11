@@ -17,6 +17,7 @@ from datetime import date, datetime
 from difflib import SequenceMatcher
 
 from .llm import LLMClient
+from .safety import UNTRUSTED_NOTICE, wrap_untrusted
 from .schemas import (
     EXTRACTION_SCHEMAS,
     ClaimFormExtraction,
@@ -33,6 +34,7 @@ from .schemas import (
 )
 
 CONF_EXACT, CONF_FUZZY, CONF_LAYOUT = 0.95, 0.85, 0.55
+CONF_AMBIGUOUS = 0.3  # the same label appears twice with different values: below MIN_FIELD_CONFIDENCE
 REPAIR_PENALTY = 0.1
 
 SYNONYMS: dict[DocType, dict[str, list[str]]] = {
@@ -116,9 +118,12 @@ def repair_numeric_tokens(text: str) -> tuple[str, bool]:
 
 
 def parse_amount(text: str) -> tuple[float | None, bool]:
+    """Parse the first amount in ``text``. A leading ``-`` or ``(`` (credit notation) makes it negative,
+    so validation can reject it instead of the sign being silently dropped."""
     if not text:
         return None, False
-    m = MONEY_RE.search(text.replace("USD", " "))
+    text = text.replace("USD", "   ")
+    m = MONEY_RE.search(text)
     if not m:
         m2 = re.search(r"\$\s*([0-9OolISB][0-9OolISB,]*)\b", text)  # whole-dollar "$500"
         if not m2:
@@ -127,9 +132,12 @@ def parse_amount(text: str) -> tuple[float | None, bool]:
     raw = m.group(1)
     fixed = raw.translate(_DIGIT_REPAIR).replace(",", "")
     try:
-        return round(float(fixed), 2), fixed != raw.replace(",", "")
+        value = round(float(fixed), 2)
     except ValueError:
         return None, False
+    if text[:m.start(1)].replace("$", "").rstrip().endswith(("-", "(", "\u2212")):
+        value = -value
+    return value, fixed != raw.replace(",", "")
 
 
 def find_dates(text: str) -> list[tuple[date, bool]]:
@@ -207,6 +215,7 @@ class _Doc:
         self.text = text
         self.lines = text.splitlines()
         self.fields: dict[str, tuple[str, float, int]] = {}
+        self.ambiguous: set[str] = set()  # fields whose label appears twice with different values
         self.claimed_lines: set[int] = set()
         for i, key, val in parse_lines(text):
             fname, score = match_field(key, SYNONYMS[doc_type])
@@ -216,11 +225,15 @@ class _Doc:
             if fname.startswith("_"):
                 continue
             conf = CONF_EXACT if score == 1.0 else CONF_FUZZY
+            if fname in self.fields and val and self.fields[fname][0] and _norm_value(val) != _norm_value(
+                    self.fields[fname][0]):
+                self.ambiguous.add(fname)  # e.g. a second "Amount Claimed:" line appended to the form
             if fname not in self.fields or conf > self.fields[fname][1]:
                 self.fields[fname] = (val, conf, i)
 
     def raw(self, name: str) -> tuple[str | None, float, int]:
-        return self.fields.get(name, (None, 0.0, -1))
+        val, conf, i = self.fields.get(name, (None, 0.0, -1))
+        return val, (min(conf, CONF_AMBIGUOUS) if name in self.ambiguous else conf), i
 
     def str_field(self, name: str, validator=None) -> StrField:
         val, conf, _ = self.raw(name)
@@ -286,6 +299,10 @@ class _Doc:
             if ds:
                 return ds[0][0]
         return None
+
+
+def _norm_value(v: str) -> str:
+    return re.sub(r"[^a-z0-9.]", "", v.lower())
 
 
 _NAME_REPAIR = str.maketrans({"0": "o", "1": "l", "5": "s", "8": "B"})
@@ -421,7 +438,7 @@ SYSTEM_PROMPT = (
     "(YYYY-MM-DD), amounts as plain numbers, coinsurance as the insurer share between 0 and 1, "
     "and claim_type/coverage_type as one of: auto, property, health. For every field give a "
     "confidence in [0,1]; use null with confidence 0 if a value is missing or illegible. "
-    "Never invent values."
+    "Never invent values. " + UNTRUSTED_NOTICE
 )
 
 
@@ -431,7 +448,7 @@ def extract(doc_type: DocType, text: str, llm: LLMClient | None = None):
     schema = EXTRACTION_SCHEMAS[doc_type]
     return llm.structured(
         system=SYSTEM_PROMPT.format(doc_type=doc_type.value.replace("_", " ")),
-        prompt=f"<document>\n{text}\n</document>",
+        prompt=wrap_untrusted(text),
         schema=schema,
         fallback=lambda: heuristic_extract(doc_type, text),
         effort="low",
