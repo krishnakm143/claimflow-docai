@@ -4,7 +4,7 @@
     claimflow batch data/claims
     claimflow generate [--out data] [--noise 1.0]
     claimflow evaluate [--json reports/metrics.json]
-    claimflow serve [--port 8000]
+    claimflow serve [--port 8000] [--seed data/claims]
 """
 from __future__ import annotations
 
@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("serve", help="run the FastAPI app")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--seed", metavar="CLAIMS_DIR",
+                   help="load every packet under this directory at start-up (e.g. data/claims) for a UI demo")
 
     args = ap.parse_args(argv)
 
@@ -78,8 +80,12 @@ def main(argv: list[str] | None = None) -> int:
         svc = ClaimService()
         rec = svc.submit_dir(args.packet)
         if args.review and rec["status"] == "pending_review":
-            rec = svc.review(rec["claim_id"], HumanReview(decision=args.review, reviewer=args.reviewer,
-                                                          notes=args.notes))
+            from .service import InvalidTransition
+            try:
+                rec = svc.review(rec["claim_id"], HumanReview(decision=args.review, reviewer=args.reviewer,
+                                                              notes=args.notes))
+            except InvalidTransition as exc:
+                print(f"review not applied: {exc}", file=sys.stderr)
         print(json.dumps(rec, indent=2, default=str) if args.json else _summary(rec))
         return 0
     if args.cmd == "batch":
@@ -103,7 +109,12 @@ def main(argv: list[str] | None = None) -> int:
         eval_main((["--json", args.json] if args.json else []) + (["--no-stress"] if args.no_stress else []))
         return 0
     if args.cmd == "serve":
+        import os
+
         import uvicorn
+        if args.seed:
+            os.environ["CLAIMFLOW_SEED_DIR"] = str(Path(args.seed).resolve())
+        print(f"Reviewer UI: http://{args.host}:{args.port}/ui")
         uvicorn.run("claimflow.api:app", host=args.host, port=args.port)
         return 0
     return 1

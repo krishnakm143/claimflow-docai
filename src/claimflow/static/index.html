@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimFlow · Review queue</title>
+  <link rel="stylesheet" href="/ui/static/styles.css">
+  <script src="/ui/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#detail">Skip to claim details</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CF</span>
+      <div>
+        <h1>ClaimFlow review</h1>
+        <p class="subtitle">Escalated claims, highest risk first</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="llm-mode" class="pill pill-neutral" title="Extraction mode reported by /health">mode: …</span>
+      <button id="refresh" type="button" class="btn btn-secondary">Refresh queue</button>
+    </div>
+  </header>
+
+  <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+
+  <div class="layout">
+    <nav class="queue" aria-labelledby="queue-heading">
+      <div class="panel-head">
+        <h2 id="queue-heading">Queue <span id="queue-count" class="count"></span></h2>
+      </div>
+      <div id="queue-body" class="queue-body" aria-busy="true">
+        <p class="state state-loading">Loading queue…</p>
+      </div>
+    </nav>
+
+    <main id="detail" class="detail" tabindex="-1" aria-labelledby="detail-heading">
+      <div id="detail-body">
+        <div class="state state-empty">
+          <h2 id="detail-heading">No claim selected</h2>
+          <p>Pick a claim from the queue to see its documents next to the extracted fields.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    Synthetic demo data. Decisions here resume the paused LangGraph workflow through
+    <code>POST /claims/{id}/review</code>. Not a production claims system.
+  </footer>
+</body>
+</html>
