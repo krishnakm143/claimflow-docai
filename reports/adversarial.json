@@ -1,0 +1,19 @@
+{
+  "cases": 66,
+  "routed_as_expected": 66,
+  "accuracy": 1.0,
+  "unsafe_auto_approvals": [],
+  "per_mutation": {
+    "blank_bill": "6/6",
+    "wrong_document_type": "6/6",
+    "conflicting_bills": "6/6",
+    "malformed_loss_date": "6/6",
+    "future_loss_date": "6/6",
+    "negative_claimed_amount": "6/6",
+    "foreign_currency_bill": "6/6",
+    "prompt_injection": "6/6",
+    "control_extra_blank_page": "6/6",
+    "control_cover_letter": "6/6",
+    "duplicate_resubmission": "6/6"
+  }
+}

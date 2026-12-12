@@ -137,6 +137,10 @@ class ClassifiedDoc(BaseModel):
     doc_type: DocType
     confidence: float
     text_sha256: str
+    # ok | unreadable (blank page) | unrecognised (not one of the 5 types); only "ok" pages are extracted
+    status: str = "ok"
+    injection_markers: list[str] = Field(default_factory=list)
+    currencies: list[str] = Field(default_factory=list)
 
 
 class Check(BaseModel):
@@ -171,10 +175,12 @@ class AuditEvent(BaseModel):
 
 
 class HumanReview(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False, str_strip_whitespace=True)
+
     decision: str = Field(pattern="^(approve|deny|request_info)$")
-    reviewer: str = "adjuster"
-    notes: str = ""
-    payout_override: float | None = Field(None, ge=0)
+    reviewer: str = Field("adjuster", min_length=1, max_length=100)
+    notes: str = Field("", max_length=2000)
+    payout_override: float | None = Field(None, ge=0, le=10_000_000)
 
 
 class ReviewBrief(_Strict):

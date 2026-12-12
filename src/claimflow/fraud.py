@@ -39,10 +39,14 @@ def invoice_fingerprint(vendor: str, amounts: list[float], total: float) -> str:
 
 @dataclass
 class InvoiceRegistry:
-    """Fingerprints of invoices already paid (seeded from history, grown as claims settle)."""
+    """Fingerprints of invoices already paid (seeded from history, grown as claims settle),
+    plus the fingerprints of claims still open, so a packet submitted twice before either copy
+    is settled is still caught (otherwise both could be approved and paid)."""
 
     fingerprints: dict[str, str] = field(default_factory=dict)  # fingerprint -> claim id
     doc_hashes: dict[str, str] = field(default_factory=dict)  # exact text hash -> claim id
+    open_fingerprints: dict[str, str] = field(default_factory=dict)  # same, for claims not yet closed
+    open_doc_hashes: dict[str, str] = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     @classmethod
@@ -55,11 +59,28 @@ class InvoiceRegistry:
         return reg
 
     def register(self, claim_id: str, fingerprint: str | None, doc_hashes: list[str]) -> None:
+        """Record a settled (paid) claim."""
+        self.release(claim_id)
         with self._lock:
             if fingerprint:
                 self.fingerprints.setdefault(fingerprint, claim_id)
             for h in doc_hashes:
                 self.doc_hashes.setdefault(h, claim_id)
+
+    def track_open(self, claim_id: str, fingerprint: str | None, doc_hashes: list[str]) -> None:
+        """Record a claim that is being processed or waits for review."""
+        with self._lock:
+            if fingerprint:
+                self.open_fingerprints.setdefault(fingerprint, claim_id)
+            for h in doc_hashes:
+                self.open_doc_hashes.setdefault(h, claim_id)
+
+    def release(self, claim_id: str) -> None:
+        """Forget a claim's open entries (it was settled, denied or sent back for information)."""
+        with self._lock:
+            for table in (self.open_fingerprints, self.open_doc_hashes):
+                for key in [k for k, v in table.items() if v == claim_id]:
+                    del table[key]
 
 
 # ----------------------------------------------------------------- peer model
@@ -122,6 +143,12 @@ def fraud_signals(claim_id: str, claim_type: str | None, facts: dict, extraction
             signals.append(FraudSignal(name="duplicate_document", score=0.9, severity="high",
                                        detail=f"identical document already submitted on {prior}"))
             break
+    if not any(s.name.startswith("duplicate_") for s in signals):
+        open_prior = (registry.open_fingerprints.get(fp) if fp else None) or next(
+            (registry.open_doc_hashes[h] for h in doc_hashes if h in registry.open_doc_hashes), None)
+        if open_prior and open_prior != claim_id:
+            signals.append(FraudSignal(name="duplicate_open_claim", score=0.9, severity="high",
+                                       detail=f"same invoice/document as claim {open_prior}, which is still open"))
 
     amount = facts.get("documented_amount") or facts.get("claimed_amount")
     if amount and claim_type:

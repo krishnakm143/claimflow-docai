@@ -28,3 +28,5 @@ jobs:
         run: python -m pytest -q
       - name: Evaluate (offline)
         run: python -m claimflow.evaluate --json reports/metrics.json
+      - name: Adversarial routing eval (fails on any unsafe auto-approval)
+        run: python -m claimflow.adversarial --json reports/adversarial.json
